@@ -1,15 +1,14 @@
 package com.example.jetpack
 
-import android.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -41,7 +40,11 @@ fun myBasicRowCenter() {
             Modifier.size(50.dp).background(Color.Blue)
         )
         Box(
-            Modifier.size(50.dp).background(Color.Green)
+            Modifier.size(50.dp).background(Color.Green),
+        )
+        Text(
+            text = "Aditya Rizkiawan N",
+            modifier = Modifier.size(100.dp).padding(10.dp)
         )
     }
 }
