@@ -65,14 +65,14 @@ fun MyLazzyRow(modifier : Modifier = Modifier) {
 
 
 @Composable
-fun StudentList(modifier : Modifier = Modifier) {
+fun StudentList(modifier: Modifier = Modifier) {
 
     val students = listOf(
         "Aditya", "Salsabilasyah", "Juleha", "Intan"
     )
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
+        modifier = modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(students) { student ->
@@ -101,13 +101,23 @@ fun StudentList(modifier : Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 fun MyLazyColumnPreview() {
-    Column(
-        modifier = Modifier.padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        MyLazyColumn()
-        MyLazzyColumn()
-        MyLazzyRow()
-        StudentList()
-    }
+    MyLazyColumn()
+}
+
+@Preview(showBackground = true)
+@Composable
+fun MyLazzyColumnPreview() {
+    MyLazzyColumn()
+}
+
+@Preview(showBackground = true)
+@Composable
+fun MyLazzyRowPreview() {
+    MyLazzyRow()
+}
+
+@Preview(showBackground = true)
+@Composable
+fun StudentListPreview() {
+    StudentList()
 }
