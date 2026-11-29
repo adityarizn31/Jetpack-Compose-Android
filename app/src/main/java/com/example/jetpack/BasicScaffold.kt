@@ -24,6 +24,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -104,43 +105,13 @@ fun HomeScreen() {
                 .padding(16.dp)
         ) {
 
-            Text(
-                text = "Selamat Datang!",
-                fontSize = 24.sp
-            )
-
-            Spacer(
-                modifier = Modifier.height(12.dp)
-            )
-
-            Text(
-                text = "Berikut adalah halaman utama aplikasi."
-            )
-
-            Spacer(
-                modifier = Modifier.height(16.dp)
-            )
-
-            Card(
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp)
-                ) {
-                    Text("Informasi Pengguna")
-                    Text("Nama: Adlan")
-                    Text("Status: Aktif")
+            TextField(
+                value = "",
+                onValueChange = {},
+                label = {
+                    Text("Nama")
                 }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(10.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                Text("Aditya")
-                Text("Rizkiawan")
-                Text("Nugraha")
-            }
+            )
 
         }
     }
