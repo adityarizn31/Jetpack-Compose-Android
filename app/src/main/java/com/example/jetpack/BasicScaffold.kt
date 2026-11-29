@@ -62,7 +62,7 @@ fun HomeScreen() {
         },
 
         // Bagian BottomBar
-                bottomBar = {
+        bottomBar = {
             NavigationBar {
                 NavigationBarItem(
                     selected = true,
