@@ -18,7 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.jetpack.navigation_compose.AppNavigation
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,40 +33,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            Scaffold(
-                modifier = Modifier.fillMaxSize()
-            ) { innerPadding ->
+            // Jalankan Navigasi Aplikasi:
+            AppNavigation()
 
-                // Untuk menjalankan materi tertentu, cukup panggil Composable materinya di sini:
-
-                // Materi 1
-//                 Greeting(modifier = Modifier.padding(innerPadding))
-
-                // Materi 2
-//                MateriBasicBox(
-//                    modifier = Modifier.padding(innerPadding)
-//                )
-
-                // Materi 3
-//                ComponenBox(
-//                    modifier = Modifier.padding(innerPadding)
-//                )
-
-                // Materi 4
-                MyLazyColumn(
-                    modifier = Modifier.padding(innerPadding)
-                )
-
-                // Materi 5
-                MyLazzyColumn(
-                    modifier = Modifier.padding(innerPadding)
-                )
-
-                // Materi 6
-                MyLazzyRow(
-                    modifier = Modifier.padding(innerPadding)
-                )
-            }
+            // Catatan: Jika ingin menjalankan materi lain di HP/Emulator,
+            // cukup ganti AppNavigation() dengan Composable materi tersebut, misal:
+            // CounterScreen()
+            // HomeTextField()
         }
     }
 }
@@ -142,5 +115,4 @@ fun Greeting(modifier: Modifier = Modifier) {
 @Composable
 fun GreetingPreview() {
     Greeting()
-    
 }
