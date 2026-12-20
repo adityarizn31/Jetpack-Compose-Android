@@ -9,6 +9,7 @@ import com.example.jetpack.navigation_compose.Screen
 import com.example.jetpack.study_case.ui.HomeScreenCase
 import com.example.jetpack.study_case.ui.LoginScreenCase
 import com.example.jetpack.study_case.ui.ProfileScreenCase
+import com.example.jetpack.study_case.ui.SettingsScreenCase
 import com.example.jetpack.study_case.ui.TaskHomeScreen
 
 @Composable
@@ -34,10 +35,13 @@ fun AppNavigationCase() {
         composable(Screen.HOME) {
             HomeScreenCase(
                 onTaskClick = {
-                    navController.navigate(Screen.STUDY_CASE)
+                    navController.navigate(Screen.TASK_HOME)
                 },
                 onProfileClick = {
                     navController.navigate(Screen.PROFILE)
+                },
+                onSettingsClick = {
+                    navController.navigate(Screen.SETTING)
                 }
             )
         }
@@ -51,8 +55,17 @@ fun AppNavigationCase() {
             )
         }
 
-        // 4. Rute Halaman Task Manager (Daftar & Kelola Tugas)
-        composable(Screen.STUDY_CASE) {
+        // 4. Rute Halaman Settings
+        composable(Screen.SETTING) {
+            SettingsScreenCase(
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        // 5. Rute Halaman Task Manager (Daftar & Kelola Tugas)
+        composable(Screen.TASK_HOME) {
             TaskHomeScreen(
                 onBackClick = {
                     navController.popBackStack()

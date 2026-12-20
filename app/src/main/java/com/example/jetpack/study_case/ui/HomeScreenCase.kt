@@ -1,17 +1,23 @@
 package com.example.jetpack.study_case.ui
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -28,7 +34,8 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun HomeScreenCase(
     onTaskClick: () -> Unit = {},
-    onProfileClick: () -> Unit = {}
+    onProfileClick: () -> Unit = {},
+    onSettingsClick: () -> Unit = {}
 ) {
     Scaffold(
         topBar = {
@@ -39,15 +46,58 @@ fun HomeScreenCase(
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             )
+        },
+
+        bottomBar = {
+            NavigationBar {
+                // Item Home (layar saat ini)
+                NavigationBarItem(
+                    selected = true,
+                    onClick = { /* Layar saat ini */ },
+                    icon = {
+                        Icon(
+                            Icons.Default.Home,
+                            contentDescription = "Home"
+                        )
+                    },
+                    label = { Text("Home") }
+                )
+
+                // Item Profile
+                NavigationBarItem(
+                    selected = false,
+                    onClick = onProfileClick,
+                    icon = {
+                        Icon(
+                            Icons.Default.Person,
+                            contentDescription = "Profile"
+                        )
+                    },
+                    label = { Text("Profile") }
+                )
+
+                // Item Settings
+                NavigationBarItem(
+                    selected = false,
+                    onClick = onSettingsClick,
+                    icon = {
+                        Icon(
+                            Icons.Default.Settings,
+                            contentDescription = "Settings"
+                        )
+                    },
+                    label = { Text("Settings") }
+                )
+            }
         }
     ) { innerPadding ->
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
                 .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-//            verticalArrangement = Arrangement.Center
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -60,7 +110,7 @@ fun HomeScreenCase(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Selamat Datang di IT Support System",
+                        text = "Selamat Datang di IT Application Support Task",
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -81,12 +131,14 @@ fun HomeScreenCase(
                 Text(text = "Buka Kelola Tugas (Task Manager)")
             }
 
-            Button (
-                onClick = onProfileClick,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = "Profile")
-            }
+            Spacer(modifier = Modifier.height(12.dp))
+
+//            Button(
+//                onClick = onProfileClick,
+//                modifier = Modifier.fillMaxWidth()
+//            ) {
+//                Text(text = "Profile")
+//            }
         }
     }
 }

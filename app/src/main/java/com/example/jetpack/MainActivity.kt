@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import com.example.jetpack.study_case.nav.AppNavigationCase
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
