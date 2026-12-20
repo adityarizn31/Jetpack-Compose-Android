@@ -1,4 +1,4 @@
-package com.example.jetpack
+package com.example.jetpack.input_components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,12 +37,9 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun HomeTextField() {
     Scaffold(
-        // Bagian TopBar
         topBar = {
             TopAppBar(
-                title = {
-                    Text("Profil Pengguna")
-                },
+                title = { Text("Profil Pengguna") },
                 navigationIcon = {
                     IconButton(onClick = {}) {
                         Icon(
@@ -61,43 +58,23 @@ fun HomeTextField() {
                 }
             )
         },
-
-        // Bagian BottomBar
         bottomBar = {
             NavigationBar {
                 NavigationBarItem(
                     selected = true,
                     onClick = {},
-                    icon = {
-                        Icon(
-                            Icons.Default.Home,
-                            contentDescription = "Home"
-                        )
-                    },
-                    label = {
-                        Text("Home")
-                    }
+                    icon = { Icon(Icons.Default.Home, contentDescription = "Home") },
+                    label = { Text("Home") }
                 )
-
                 NavigationBarItem(
                     selected = false,
                     onClick = {},
-                    icon = {
-                        Icon(
-                            Icons.Default.Person,
-                            contentDescription = "Profile"
-                        )
-                    },
-                    label = {
-                        Text("Profile")
-                    }
+                    icon = { Icon(Icons.Default.Person, contentDescription = "Profile") },
+                    label = { Text("Profile") }
                 )
             }
         }
-
     ) { innerPadding ->
-
-        // Konten utama
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -105,74 +82,43 @@ fun HomeTextField() {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            var nama by remember { mutableStateOf("") }
+            var email by remember { mutableStateOf("") }
+            var password by remember { mutableStateOf("") }
 
-            var nama by remember {
-                mutableStateOf("")
-            }
-            var email by remember {
-                mutableStateOf("")
-            }
-            var password by remember {
-                mutableStateOf("")
-            }
+            TextField(
+                value = nama,
+                onValueChange = { nama = it },
+                label = { Text("Nama") },
+                modifier = Modifier.fillMaxWidth()
+            )
 
-//            TextField(
-//                value = nama,
-//                onValueChange = { nama = it },
-//                label = {
-//                    Text("Nama")
-//                },
-//                modifier = Modifier.fillMaxWidth()
-//            )
-
-            // Email
             OutlinedTextField(
                 value = email,
-                onValueChange = {
-                    email = it
-                },
-                label = {
-                    Text("Email")
-                },
-                placeholder = {
-                    Text("Masukkan email")
-                },
+                onValueChange = { email = it },
+                label = { Text("Email") },
+                placeholder = { Text("Masukkan email") },
                 singleLine = true,
                 leadingIcon = {
-                    Icon(
-                        Icons.Default.Email,
-                        contentDescription = "Email"
-                    )
+                    Icon(Icons.Default.Email, contentDescription = "Email")
                 },
                 modifier = Modifier.fillMaxWidth()
             )
 
-            // Password
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it },
-                label = {
-                    Text("Password")
-                },
-                placeholder = {
-                    Text("Masukkan password")
-                },
+                label = { Text("Password") },
+                placeholder = { Text("Masukkan password") },
                 singleLine = true,
-                // Menambah icon gembok
                 leadingIcon = {
-                    Icon(
-                        Icons.Default.Lock,
-                        contentDescription = "Password"
-                    )
+                    Icon(Icons.Default.Lock, contentDescription = "Password")
                 },
-                // Digunakan untuk mengubah teks menjadi titik titik
                 visualTransformation = PasswordVisualTransformation(),
-                // Mengatur keyboard agar optimal input password
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 modifier = Modifier.fillMaxWidth()
             )
         }
-
     }
 }
 

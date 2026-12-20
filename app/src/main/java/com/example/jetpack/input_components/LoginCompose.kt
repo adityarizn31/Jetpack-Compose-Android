@@ -1,4 +1,4 @@
-package com.example.jetpack
+package com.example.jetpack.input_components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,28 +17,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun loginScreen() {
+fun LoginScreenBasic() {
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
 
-    var email by remember () {
-        mutableStateOf("")
-    }
-
-    var password by remember () {
-        mutableStateOf("")
-    }
-
-    var showPassword by remember () {
-        mutableStateOf(false)
-    }
-
-    Column (
+    Column(
         modifier = Modifier.fillMaxWidth().padding(24.dp),
         verticalArrangement = Arrangement.Center
     ) {
-
-        Text(
-            text = "Login"
-        )
+        Text(text = "Login")
 
         OutlinedTextField(
             value = email,
@@ -60,13 +47,11 @@ fun loginScreen() {
         ) {
             Text("Submit")
         }
-
     }
 }
 
-
+@Preview(showBackground = true)
 @Composable
-@Preview (showBackground = true)
-fun myPreviewApps() {
-    loginScreen()
+fun MyPreviewApps() {
+    LoginScreenBasic()
 }

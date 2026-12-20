@@ -1,4 +1,4 @@
-package com.example.jetpack
+package com.example.jetpack.viewmodel_concept
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,17 +35,13 @@ fun CounterScreen(
         )
 
         Button(
-            onClick = {
-                viewModel.increment()
-            }
+            onClick = { viewModel.increment() }
         ) {
             Text("Tambah")
         }
 
         Button(
-            onClick = {
-                viewModel.decrement()
-            }
+            onClick = { viewModel.decrement() }
         ) {
             Text("Kurang")
         }

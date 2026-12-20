@@ -1,4 +1,4 @@
-package com.example.jetpack
+package com.example.jetpack.basic_layout
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
-fun myColumnWeight() {
+fun MyColumnWeight() {
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -31,9 +31,8 @@ fun myColumnWeight() {
     }
 }
 
-
+@Preview(showBackground = true)
 @Composable
-@Preview (showBackground = true)
-fun myPreviewColumn() {
-    myColumnWeight()
+fun MyPreviewColumn() {
+    MyColumnWeight()
 }

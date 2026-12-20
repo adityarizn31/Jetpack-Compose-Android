@@ -1,4 +1,4 @@
-package com.example.jetpack
+package com.example.jetpack.basic_layout
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +16,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun myBasicRowStart() {
+fun MyBasicRowStart() {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Start
@@ -31,7 +31,7 @@ fun myBasicRowStart() {
 }
 
 @Composable
-fun myBasicRowCenter() {
+fun MyBasicRowCenter() {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Center
@@ -40,7 +40,7 @@ fun myBasicRowCenter() {
             Modifier.size(50.dp).background(Color.Blue)
         )
         Box(
-            Modifier.size(50.dp).background(Color.Green),
+            Modifier.size(50.dp).background(Color.Green)
         )
         Text(
             text = "Aditya Rizkiawan N",
@@ -50,7 +50,7 @@ fun myBasicRowCenter() {
 }
 
 @Composable
-fun myBasicRowEnd() {
+fun MyBasicRowEnd() {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.End
@@ -65,7 +65,7 @@ fun myBasicRowEnd() {
 }
 
 @Composable
-fun myBasicRowSpaceBetween() {
+fun MyBasicRowSpaceBetween() {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween
@@ -80,7 +80,7 @@ fun myBasicRowSpaceBetween() {
 }
 
 @Composable
-fun myBasicRowSpaceAround() {
+fun MyBasicRowSpaceAround() {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceAround
@@ -95,7 +95,7 @@ fun myBasicRowSpaceAround() {
 }
 
 @Composable
-fun myBasicRowSpaceEvenly() {
+fun MyBasicRowSpaceEvenly() {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceEvenly
@@ -109,15 +109,15 @@ fun myBasicRowSpaceEvenly() {
     }
 }
 
+@Preview(showBackground = true)
 @Composable
-@Preview (showBackground = true)
-fun myPreviewRow() {
+fun MyPreviewRow() {
     Column {
-        myBasicRowStart()
-        myBasicRowCenter()
-        myBasicRowEnd()
-        myBasicRowSpaceBetween()
-        myBasicRowSpaceAround()
-        myBasicRowSpaceEvenly()
+        MyBasicRowStart()
+        MyBasicRowCenter()
+        MyBasicRowEnd()
+        MyBasicRowSpaceBetween()
+        MyBasicRowSpaceAround()
+        MyBasicRowSpaceEvenly()
     }
 }

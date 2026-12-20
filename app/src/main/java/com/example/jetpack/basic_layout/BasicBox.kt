@@ -1,4 +1,4 @@
-package com.example.jetpack
+package com.example.jetpack.basic_layout
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -18,7 +18,7 @@ fun MateriBasicBox(modifier: Modifier = Modifier) {
         modifier = modifier
             .size(200.dp)
             .background(Color.Blue),
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.Center
     ) {
         Text(
             text = "Aditya RN",

@@ -1,4 +1,4 @@
-package com.example.jetpack
+package com.example.jetpack.basic_layout
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -12,13 +12,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun Weight2f(){
+fun Weight2f() {
     Row(
         modifier = Modifier.fillMaxWidth()
     ) {
         Box(
             modifier = Modifier
-                .weight(1F).height(100.dp).background(Color.Blue)
+                .weight(1f).height(100.dp).background(Color.Blue)
         )
 
         Box(
@@ -30,12 +30,11 @@ fun Weight2f(){
             modifier = Modifier
                 .weight(1f).height(100.dp).background(Color.Green)
         )
-
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun myWeightPreview(){
+fun MyWeightPreview() {
     Weight2f()
 }

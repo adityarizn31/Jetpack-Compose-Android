@@ -1,4 +1,4 @@
-package com.example.jetpack
+package com.example.jetpack.lazy_layout
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,7 +35,7 @@ fun MyLazyColumn(modifier: Modifier = Modifier) {
 @Composable
 fun MyLazzyColumn(modifier: Modifier = Modifier) {
     val names = listOf(
-        "Adlan", "Budi", "Nur", "Octa", "",
+        "Adlan", "Budi", "Nur", "Octa", ""
     )
 
     LazyColumn(modifier = modifier) {
@@ -48,13 +48,13 @@ fun MyLazzyColumn(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun MyLazzyRow(modifier : Modifier = Modifier) {
-
+fun MyLazzyRow(modifier: Modifier = Modifier) {
     val categories = listOf(
         "Buku", "Laptop", "Tas", "Kunci"
     )
 
     LazyRow(
+        modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(categories) { category ->
@@ -63,10 +63,8 @@ fun MyLazzyRow(modifier : Modifier = Modifier) {
     }
 }
 
-
 @Composable
 fun StudentList(modifier: Modifier = Modifier) {
-
     val students = listOf(
         "Aditya", "Salsabilasyah", "Juleha", "Intan"
     )
@@ -82,16 +80,9 @@ fun StudentList(modifier: Modifier = Modifier) {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(16.dp)
                 ) {
-                    Text(
-                        text = student
-                    )
-                    Text(
-                        text = "20104006"
-                    )
-                    Text(
-                        text = "Mahasiswa"
-                    )
-
+                    Text(text = student)
+                    Text(text = "20104006")
+                    Text(text = "Mahasiswa")
                 }
             }
         }

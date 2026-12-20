@@ -4,28 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.example.jetpack.navigation_compose.AppNavigation
+import com.example.jetpack.study_case.ui.TaskHomeScreen
+import com.example.jetpack.viewmodel_concept.CounterScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,86 +14,18 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            // Jalankan Navigasi Aplikasi:
-            AppNavigation()
+            // ============================================================
+            // PILIH MATERI / STUDY CASE YANG INGIN DI-RUN DI HP/EMULATOR:
+            // ============================================================
 
-            // Catatan: Jika ingin menjalankan materi lain di HP/Emulator,
-            // cukup ganti AppNavigation() dengan Composable materi tersebut, misal:
+            // 1. Study Case Lengkap (IT Support Task Manager):
+            TaskHomeScreen()
+
+            // 2. Latihan Navigation Compose (Login -> Home -> Profile -> Settings):
+            // AppNavigation()
+
+            // 3. Latihan ViewModel & StateFlow (Counter App):
             // CounterScreen()
-            // HomeTextField()
         }
     }
-}
-
-@Composable
-fun Greeting(modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(20.dp)
-            .verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text("Welcome to Jetpack")
-        Text("IT Support")
-        Text("Silakan tekan tombol di bawah ini!")
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center
-        ) {
-            Button(
-                onClick = { println("Memulai aplikasi IT Support") }
-            ) {
-                Text("Mulai")
-            }
-        }
-
-        Box(
-            modifier = Modifier
-                .size(200.dp)
-                .background(Color.Blue),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("Aditya", color = Color.White)
-        }
-
-        Card(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(
-                modifier = Modifier.padding(10.dp)
-            ) {
-                Text("Server Monitoring ")
-                Text("Server Online : 20")
-                Text("Server Offline : 10")
-            }
-        }
-
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            OutlinedButton(
-                onClick = { println("Klik") }
-            ) {
-                Text("GNR")
-            }
-        }
-
-        Box(
-            modifier = Modifier
-                .size(200.dp)
-                .background(Color.Blue),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("Aditya RN", color = Color.White)
-        }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Greeting()
 }

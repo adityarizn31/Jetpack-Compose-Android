@@ -1,4 +1,4 @@
-package com.example.jetpack
+package com.example.jetpack.state_management
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Button
@@ -12,47 +12,35 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
-fun basicState() {
-
-    var count by remember() {
-        mutableStateOf(0)
-    }
+fun BasicStateCounter() {
+    var count by remember { mutableStateOf(0) }
 
     Button(
-        onClick = {
-            count++
-        }
+        onClick = { count++ }
     ) {
-        Text(
-            "Jumlah : $count"
-        )
+        Text("Jumlah : $count")
     }
-
 }
 
 @Composable
-fun Introduce() {
+fun IntroduceState() {
     val name = remember { mutableStateOf("Aditya") }
 
     Column(
         modifier = Modifier
     ) {
-        Text(
-            "Name: ${name.value}"
-        )
+        Text("Name: ${name.value}")
 
         Button(
-            onClick = {
-                name.value = "Nugraha"
-            }
+            onClick = { name.value = "Nugraha" }
         ) {
             Text("Ubah Nama")
         }
     }
 }
 
-@Composable
 @Preview(showBackground = true)
-fun myStatePrev() {
-    basicState()
+@Composable
+fun MyStatePreview() {
+    BasicStateCounter()
 }
