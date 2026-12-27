@@ -19,7 +19,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
@@ -53,7 +55,8 @@ private val BackgroundColor = Color(0xFFF5F7FA)
 fun HomeScreenCase(
     onTaskClick: () -> Unit = {},
     onProfileClick: () -> Unit = {},
-    onSettingsClick: () -> Unit = {}
+    onSettingsClick: () -> Unit = {},
+    onStudyClick: () -> Unit = {}
 ) {
 
     val summaryItems = listOf(
@@ -123,6 +126,30 @@ fun HomeScreenCase(
 
                 NavigationBarItem(
                     selected = false,
+                    onClick = onStudyClick,
+                    icon = {
+                        Icon(
+                            imageVector = Icons.Default.MenuBook,
+                            contentDescription = "Learning"
+                        )
+                    },
+                    label = { Text("Learning") }
+                )
+
+                NavigationBarItem(
+                    selected = false,
+                    onClick = onSettingsClick,
+                    icon = {
+                        Icon(
+                            imageVector = Icons.Default.Analytics,
+                            contentDescription = "Analytics"
+                        )
+                    },
+                    label = { Text("Settings") }
+                )
+
+                NavigationBarItem(
+                    selected = false,
                     onClick = onProfileClick,
                     icon = {
                         Icon(
@@ -133,17 +160,6 @@ fun HomeScreenCase(
                     label = { Text("Profile") }
                 )
 
-                NavigationBarItem(
-                    selected = false,
-                    onClick = onSettingsClick,
-                    icon = {
-                        Icon(
-                            imageVector = Icons.Default.Settings,
-                            contentDescription = "Settings"
-                        )
-                    },
-                    label = { Text("Settings") }
-                )
             }
         }
 

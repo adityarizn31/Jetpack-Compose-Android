@@ -10,6 +10,7 @@ import com.example.jetpack.study_case.ui.HomeScreenCase
 import com.example.jetpack.study_case.ui.LoginScreenCase
 import com.example.jetpack.study_case.ui.ProfileScreenCase
 import com.example.jetpack.study_case.ui.SettingsScreenCase
+import com.example.jetpack.study_case.ui.StudySessionsScreen
 import com.example.jetpack.study_case.ui.TaskHomeScreen
 
 @Composable
@@ -36,6 +37,9 @@ fun AppNavigationCase() {
             HomeScreenCase(
                 onTaskClick = {
                     navController.navigate(Screen.TASK_HOME)
+                },
+                onStudyClick = {
+                    navController.navigate(Screen.STUDY_SESSION)
                 },
                 onProfileClick = {
                     navController.navigate(Screen.PROFILE)
@@ -67,6 +71,15 @@ fun AppNavigationCase() {
         // 5. Rute Halaman Task Manager (Daftar & Kelola Tugas)
         composable(Screen.TASK_HOME) {
             TaskHomeScreen(
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        // 6. Rute Study Session
+        composable(Screen.STUDY_SESSION) {
+            StudySessionsScreen(
                 onBackClick = {
                     navController.popBackStack()
                 }
