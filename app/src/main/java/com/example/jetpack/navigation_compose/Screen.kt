@@ -13,6 +13,6 @@ object Screen {
     const val PROFILE = "profile_screen_case"
     const val SETTING = "settings"
     const val TASK_HOME = "task_home_screen"
-
     const val STUDY_SESSION = "study_session_screen"
+    const val ANALYTICS = "analytics_dashboard_screen"
 }

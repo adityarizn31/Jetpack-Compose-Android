@@ -35,7 +35,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,13 +47,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.delay
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.jetpack.study_case.viewmodel.StudySessionViewModel
 
 private val PrimaryBlue = Color(0xFF1565C0)
+private val BluePrimary = Color(0xFF1565C0)
+private val BackgroundColor = Color(0xFFF5F7FA)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StudySessionsScreen(
+    viewModel: StudySessionViewModel = viewModel(),
     onBackClick: () -> Unit = {}
 ) {
     var selectedMode by remember { mutableStateOf("Timer") }
@@ -64,18 +68,13 @@ fun StudySessionsScreen(
     var endTime by remember { mutableStateOf("22:30") }
     var studyNotes by remember { mutableStateOf("") }
 
-    // Timer State
-    var elapsedSeconds by remember { mutableStateOf(0) }
-    var isRunning by remember { mutableStateOf(false) }
-    var hasStarted by remember { mutableStateOf(false) }
-    var isFinished by remember { mutableStateOf(false) }
+    // Timer State from ViewModel
+    val elapsedSeconds by viewModel.elapsedSeconds.collectAsStateWithLifecycle()
+    val isRunning by viewModel.isRunning.collectAsStateWithLifecycle()
+    val isFinished by viewModel.isFinished.collectAsStateWithLifecycle()
 
-    LaunchedEffect(isRunning) {
-        while (isRunning) {
-            delay(1000)
-            elapsedSeconds++
-        }
-    }
+    var errorMessage by remember { mutableStateOf("") }
+    var successMessage by remember { mutableStateOf("") }
 
     val formattedTime by remember {
         derivedStateOf {
@@ -92,7 +91,18 @@ fun StudySessionsScreen(
         }
     }
 
+    fun validateMode(): Boolean {
+        if (startTime.isBlank() || endTime.isBlank()) {
+            return false
+        }
+        if (endTime <= startTime) {
+            return false
+        }
+        return true
+    }
+
     Scaffold(
+        containerColor = BackgroundColor,
         topBar = {
             TopAppBar(
                 title = {
@@ -217,7 +227,7 @@ fun StudySessionsScreen(
                                 "Session Completed 🎉"
                             } else if (isRunning) {
                                 "Focus in Progress ⏱️"
-                            } else if (hasStarted) {
+                            } else if (elapsedSeconds > 0) {
                                 "Session Paused ⏸️"
                             } else {
                                 "Ready to Start 🚀"
@@ -242,12 +252,14 @@ fun StudySessionsScreen(
 
                         HorizontalDivider()
 
-                        if (!hasStarted && !isFinished) {
+                        // ============================================================
+                        // KONTROL TIMER (START, PAUSE, RESUME, STOP / FINISH)
+                        // ============================================================
+
+                        // 🟢 1. TOMBOL START (Kondisi Awal / Belum Mulai)
+                        if (!isRunning && elapsedSeconds == 0 && !isFinished) {
                             Button(
-                                onClick = {
-                                    hasStarted = true
-                                    isRunning = true
-                                },
+                                onClick = { viewModel.startTimer() }, // <- START TIMER
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp)
                             ) {
@@ -255,13 +267,16 @@ fun StudySessionsScreen(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text("Start Learning")
                             }
-                        } else if (isRunning) {
+                        } 
+                        // 🟡 2. TOMBOL PAUSE & STOP (Kondisi Timer Sedang Berjalan)
+                        else if (isRunning) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
+                                // TOMBOL PAUSE
                                 OutlinedButton(
-                                    onClick = { isRunning = false },
+                                    onClick = { viewModel.pauseTimer() }, // <- PAUSE TIMER
                                     modifier = Modifier.weight(1f),
                                     shape = RoundedCornerShape(12.dp)
                                 ) {
@@ -270,11 +285,9 @@ fun StudySessionsScreen(
                                     Text("Pause")
                                 }
 
+                                // TOMBOL STOP / FINISH
                                 Button(
-                                    onClick = {
-                                        isRunning = false
-                                        isFinished = true
-                                    },
+                                    onClick = { viewModel.finishTimer() }, // <- STOP / FINISH TIMER
                                     modifier = Modifier.weight(1f),
                                     shape = RoundedCornerShape(12.dp),
                                     colors = ButtonDefaults.buttonColors(
@@ -286,13 +299,16 @@ fun StudySessionsScreen(
                                     Text("Finish")
                                 }
                             }
-                        } else if (hasStarted && !isFinished) {
+                        } 
+                        // 🟠 3. TOMBOL RESUME & STOP (Kondisi Timer Sedang Di-pause)
+                        else if (elapsedSeconds > 0 && !isFinished) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
+                                // TOMBOL RESUME (LANJUTKAN)
                                 Button(
-                                    onClick = { isRunning = true },
+                                    onClick = { viewModel.resumeTimer() }, // <- RESUME TIMER
                                     modifier = Modifier.weight(1f),
                                     shape = RoundedCornerShape(12.dp)
                                 ) {
@@ -301,10 +317,9 @@ fun StudySessionsScreen(
                                     Text("Resume")
                                 }
 
+                                // TOMBOL STOP / FINISH
                                 Button(
-                                    onClick = {
-                                        isFinished = true
-                                    },
+                                    onClick = { viewModel.finishTimer() }, // <- STOP / FINISH TIMER
                                     modifier = Modifier.weight(1f),
                                     shape = RoundedCornerShape(12.dp),
                                     colors = ButtonDefaults.buttonColors(
@@ -316,14 +331,11 @@ fun StudySessionsScreen(
                                     Text("Finish")
                                 }
                             }
-                        } else {
+                        } 
+                        // 🔵 4. TOMBOL RESET / START NEW SESSION (Kondisi Timer Selesai)
+                        else {
                             Button(
-                                onClick = {
-                                    elapsedSeconds = 0
-                                    hasStarted = false
-                                    isRunning = false
-                                    isFinished = false
-                                },
+                                onClick = { viewModel.resetTimer() }, // <- RESET TIMER
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp)
                             ) {
@@ -335,7 +347,6 @@ fun StudySessionsScreen(
                     }
                 }
             } else {
-
                 // Mode 2: Manual Mode
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -383,11 +394,38 @@ fun StudySessionsScreen(
                         )
 
                         Button(
-                            onClick = { /* TODO: Save manual session */ },
+                            onClick = {
+                                if (validateMode()) {
+                                    errorMessage = ""
+                                    successMessage = "Study Session saved successfully!"
+                                } else {
+                                    successMessage = ""
+                                    errorMessage = "Please enter valid Start Time and End Time!"
+                                }
+                            },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp)
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = BluePrimary
+                            )
                         ) {
                             Text("Save Session")
+                        }
+
+                        if (errorMessage.isNotEmpty()) {
+                            Text(
+                                text = errorMessage,
+                                color = Color.Red,
+                                fontSize = 13.sp
+                            )
+                        }
+
+                        if (successMessage.isNotEmpty()) {
+                            Text(
+                                text = successMessage,
+                                color = Color(0xFF2E7D32),
+                                fontSize = 13.sp
+                            )
                         }
                     }
                 }
@@ -400,6 +438,6 @@ fun StudySessionsScreen(
 @Composable
 fun PreviewStudySession() {
     MaterialTheme {
-        StudySessionsScreen {}
+        StudySessionsScreen()
     }
 }

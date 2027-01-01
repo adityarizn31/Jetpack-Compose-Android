@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -55,34 +54,32 @@ private val BackgroundColor = Color(0xFFF5F7FA)
 fun HomeScreenCase(
     onTaskClick: () -> Unit = {},
     onProfileClick: () -> Unit = {},
-    onSettingsClick: () -> Unit = {},
-    onStudyClick: () -> Unit = {}
+    onStudyClick: () -> Unit = {},
+    onAnalyticsClick: () -> Unit = {}
 ) {
-
     val summaryItems = listOf(
         SummaryData(
-            title = "Total Tugas",
+            title = "Total Tasks",
             value = "24",
-            subtitle = "12 Aktif | 4 Pending",
+            subtitle = "12 Active | 4 Pending",
             accentColor = Color(0xFF1565C0)
         ),
         SummaryData(
             title = "Server Status",
             value = "99%",
-            subtitle = "Semua sistem online",
+            subtitle = "All systems online",
             accentColor = Color(0xFF2E7D32)
         ),
         SummaryData(
             title = "Network",
             value = "100%",
-            subtitle = "Koneksi normal",
+            subtitle = "All normal",
             accentColor = Color(0xFF00897B)
         )
     )
 
     Scaffold(
         containerColor = BackgroundColor,
-
         topBar = {
             TopAppBar(
                 title = {
@@ -93,7 +90,6 @@ fun HomeScreenCase(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         )
-
                         Text(
                             text = "Dashboard",
                             fontSize = 20.sp,
@@ -106,12 +102,10 @@ fun HomeScreenCase(
                 )
             )
         },
-
         bottomBar = {
             NavigationBar(
                 containerColor = Color.White
             ) {
-
                 NavigationBarItem(
                     selected = true,
                     onClick = {},
@@ -138,14 +132,14 @@ fun HomeScreenCase(
 
                 NavigationBarItem(
                     selected = false,
-                    onClick = onSettingsClick,
+                    onClick = onAnalyticsClick,
                     icon = {
                         Icon(
                             imageVector = Icons.Default.Analytics,
                             contentDescription = "Analytics"
                         )
                     },
-                    label = { Text("Settings") }
+                    label = { Text("Analytics") }
                 )
 
                 NavigationBarItem(
@@ -159,25 +153,20 @@ fun HomeScreenCase(
                     },
                     label = { Text("Profile") }
                 )
-
             }
         }
-
     ) { innerPadding ->
 
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-
             contentPadding = PaddingValues(
                 horizontal = 16.dp,
                 vertical = 20.dp
             ),
-
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-
             // WELCOME SECTION
             item {
                 Card(
@@ -187,21 +176,19 @@ fun HomeScreenCase(
                         containerColor = BluePrimary
                     )
                 ) {
-
                     Column(
                         modifier = Modifier.padding(20.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-
                         Text(
-                            text = "Hello, IT Application Support Task Manager",
+                            text = "Hello, IT Support Specialist",
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
                         )
 
                         Text(
-                            text = "Monitor dan kelola seluruh aktivitas IT dalam satu dashboard.",
+                            text = "Monitor and manage all IT activities in one dashboard.",
                             fontSize = 14.sp,
                             color = Color.White.copy(alpha = 0.85f)
                         )
@@ -220,7 +207,6 @@ fun HomeScreenCase(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
-
                                 Box(
                                     modifier = Modifier
                                         .width(8.dp)
@@ -248,7 +234,6 @@ fun HomeScreenCase(
                 Column(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-
                     Text(
                         text = "Overview",
                         fontSize = 18.sp,
@@ -257,7 +242,7 @@ fun HomeScreenCase(
                     )
 
                     Text(
-                        text = "Ringkasan kondisi sistem dan aktivitas IT.",
+                        text = "Summary of system status and IT activities.",
                         fontSize = 13.sp,
                         color = Color.Gray
                     )
@@ -277,7 +262,6 @@ fun HomeScreenCase(
                 Column(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-
                     Text(
                         text = "Quick Actions",
                         fontSize = 18.sp,
@@ -286,7 +270,7 @@ fun HomeScreenCase(
                     )
 
                     Text(
-                        text = "Akses fitur utama dengan cepat.",
+                        text = "Access key features quickly.",
                         fontSize = 13.sp,
                         color = Color.Gray
                     )
@@ -301,14 +285,12 @@ fun HomeScreenCase(
                             defaultElevation = 2.dp
                         )
                     ) {
-
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(16.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
                                 color = Color(0xFFE3F2FD)
@@ -326,7 +308,6 @@ fun HomeScreenCase(
                             Column(
                                 modifier = Modifier.weight(1f)
                             ) {
-
                                 Text(
                                     text = "Task Management",
                                     fontSize = 15.sp,
@@ -334,7 +315,7 @@ fun HomeScreenCase(
                                 )
 
                                 Text(
-                                    text = "Kelola dan pantau tugas IT.",
+                                    text = "Manage and monitor IT tasks.",
                                     fontSize = 12.sp,
                                     color = Color.Gray
                                 )
@@ -356,7 +337,7 @@ fun HomeScreenCase(
                             )
                         ) {
                             Text(
-                                text = "Buka Task Manager",
+                                text = "Open Task Manager",
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -373,12 +354,10 @@ fun HomeScreenCase(
                         containerColor = Color.White
                     )
                 ) {
-
                     Column(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-
                         Text(
                             text = "System Information",
                             fontSize = 16.sp,
@@ -419,31 +398,24 @@ data class SummaryData(
 // SUMMARY CARD
 @Composable
 fun SummaryCard(data: SummaryData) {
-
     Card(
         modifier = Modifier
             .width(175.dp)
             .height(125.dp),
-
         shape = RoundedCornerShape(16.dp),
-
         colors = CardDefaults.cardColors(
             containerColor = Color.White
         ),
-
         elevation = CardDefaults.cardElevation(
             defaultElevation = 2.dp
         )
     ) {
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(14.dp),
-
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-
             Text(
                 text = data.title,
                 fontSize = 13.sp,
@@ -473,13 +445,11 @@ fun InfoRow(
     title: String,
     value: String
 ) {
-
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-
         Text(
             text = title,
             fontSize = 13.sp,

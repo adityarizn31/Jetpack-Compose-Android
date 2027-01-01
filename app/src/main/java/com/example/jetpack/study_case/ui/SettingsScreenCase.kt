@@ -61,14 +61,12 @@ fun SettingsScreenCase(
     onBackClick: () -> Unit = {},
     onLogoutClick: () -> Unit = {}
 ) {
-
     var darkMode by remember { mutableStateOf(false) }
     var notifications by remember { mutableStateOf(true) }
     var soundEnabled by remember { mutableStateOf(true) }
 
     Scaffold(
         containerColor = SettingsBackground,
-
         topBar = {
             TopAppBar(
                 title = {
@@ -79,7 +77,6 @@ fun SettingsScreenCase(
                             fontWeight = FontWeight.Bold,
                             color = SettingsBlue
                         )
-
                         Text(
                             text = "Settings",
                             fontSize = 20.sp,
@@ -88,37 +85,30 @@ fun SettingsScreenCase(
                         )
                     }
                 },
-
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Kembali"
+                            contentDescription = "Back"
                         )
                     }
                 },
-
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.White
                 )
             )
         }
-
     ) { innerPadding ->
-
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-
             contentPadding = PaddingValues(
                 horizontal = 16.dp,
                 vertical = 20.dp
             ),
-
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-
             // SETTINGS HEADER
             item {
                 SettingsHeader()
@@ -128,21 +118,18 @@ fun SettingsScreenCase(
             item {
                 SettingsSectionTitle(
                     title = "Preferences",
-                    subtitle = "Atur tampilan dan pengalaman aplikasi"
+                    subtitle = "Customize app look and experience"
                 )
             }
 
             item {
                 SettingsCard {
-
                     SettingsSwitchRow(
                         icon = Icons.Default.DarkMode,
                         title = "Dark Mode",
-                        subtitle = "Gunakan tampilan gelap",
+                        subtitle = "Use dark theme",
                         checked = darkMode,
-                        onCheckedChange = {
-                            darkMode = it
-                        }
+                        onCheckedChange = { darkMode = it }
                     )
 
                     SettingsDivider()
@@ -150,34 +137,29 @@ fun SettingsScreenCase(
                     SettingsSwitchRow(
                         icon = Icons.Default.Palette,
                         title = "Appearance",
-                        subtitle = "Pengaturan tema tampilan",
+                        subtitle = "Light / Dark appearance theme",
                         checked = !darkMode,
-                        onCheckedChange = {
-                            darkMode = !it
-                        }
+                        onCheckedChange = { darkMode = !it }
                     )
                 }
             }
 
-            // NOTIFICATION
+            // NOTIFICATIONS
             item {
                 SettingsSectionTitle(
                     title = "Notifications",
-                    subtitle = "Kelola pemberitahuan aplikasi"
+                    subtitle = "Manage application alerts"
                 )
             }
 
             item {
                 SettingsCard {
-
                     SettingsSwitchRow(
                         icon = Icons.Default.Notifications,
                         title = "Push Notifications",
-                        subtitle = "Terima pemberitahuan aplikasi",
+                        subtitle = "Receive app push notifications",
                         checked = notifications,
-                        onCheckedChange = {
-                            notifications = it
-                        }
+                        onCheckedChange = { notifications = it }
                     )
 
                     SettingsDivider()
@@ -185,11 +167,9 @@ fun SettingsScreenCase(
                     SettingsSwitchRow(
                         icon = Icons.Default.Security,
                         title = "Notification Sound",
-                        subtitle = "Aktifkan suara notifikasi",
+                        subtitle = "Enable notification sounds",
                         checked = soundEnabled,
-                        onCheckedChange = {
-                            soundEnabled = it
-                        }
+                        onCheckedChange = { soundEnabled = it }
                     )
                 }
             }
@@ -198,13 +178,12 @@ fun SettingsScreenCase(
             item {
                 SettingsSectionTitle(
                     title = "Application Information",
-                    subtitle = "Informasi aplikasi dan sistem"
+                    subtitle = "App and system details"
                 )
             }
 
             item {
                 SettingsCard {
-
                     SettingsInfoRow(
                         icon = Icons.Default.Info,
                         title = "Application Name",
@@ -226,25 +205,19 @@ fun SettingsScreenCase(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable {
-                            onLogoutClick()
-                        },
+                        .clickable { onLogoutClick() },
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = Color(0xFFFFF0F0)
                     )
                 ) {
-
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(16.dp),
-
                         verticalAlignment = Alignment.CenterVertically,
-
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-
                         Icon(
                             imageVector = Icons.Default.Logout,
                             contentDescription = "Logout",
@@ -254,7 +227,6 @@ fun SettingsScreenCase(
                         Column(
                             modifier = Modifier.weight(1f)
                         ) {
-
                             Text(
                                 text = "Logout",
                                 fontWeight = FontWeight.Bold,
@@ -263,7 +235,7 @@ fun SettingsScreenCase(
                             )
 
                             Text(
-                                text = "Keluar dari akun aplikasi",
+                                text = "Sign out of your account",
                                 fontSize = 11.sp,
                                 color = SettingsSecondary
                             )
@@ -283,7 +255,6 @@ fun SettingsScreenCase(
 // SETTINGS HEADER
 @Composable
 fun SettingsHeader() {
-
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
@@ -291,17 +262,13 @@ fun SettingsHeader() {
             containerColor = SettingsBlue
         )
     ) {
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(20.dp),
-
             verticalAlignment = Alignment.CenterVertically,
-
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-
             Box(
                 modifier = Modifier
                     .size(54.dp)
@@ -309,10 +276,8 @@ fun SettingsHeader() {
                         color = Color.White.copy(alpha = 0.2f),
                         shape = CircleShape
                     ),
-
                 contentAlignment = Alignment.Center
             ) {
-
                 Icon(
                     imageVector = Icons.Default.Security,
                     contentDescription = "Settings",
@@ -325,7 +290,6 @@ fun SettingsHeader() {
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(5.dp)
             ) {
-
                 Text(
                     text = "Application Settings",
                     fontSize = 17.sp,
@@ -349,11 +313,9 @@ fun SettingsSectionTitle(
     title: String,
     subtitle: String
 ) {
-
     Column(
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-
         Text(
             text = title,
             fontSize = 17.sp,
@@ -374,7 +336,6 @@ fun SettingsSectionTitle(
 fun SettingsCard(
     content: @Composable () -> Unit
 ) {
-
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -385,11 +346,9 @@ fun SettingsCard(
             defaultElevation = 2.dp
         )
     ) {
-
         Column(
             modifier = Modifier.padding(12.dp)
         ) {
-
             content()
         }
     }
@@ -404,25 +363,18 @@ fun SettingsSwitchRow(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit
 ) {
-
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable {
-                onCheckedChange(!checked)
-            }
+            .clickable { onCheckedChange(!checked) }
             .padding(vertical = 10.dp),
-
         verticalAlignment = Alignment.CenterVertically,
-
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-
         Surface(
             shape = RoundedCornerShape(10.dp),
             color = Color(0xFFE3F2FD)
         ) {
-
             Icon(
                 imageVector = icon,
                 contentDescription = title,
@@ -437,7 +389,6 @@ fun SettingsSwitchRow(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-
             Text(
                 text = title,
                 fontSize = 13.sp,
@@ -462,7 +413,6 @@ fun SettingsSwitchRow(
 // SETTINGS DIVIDER
 @Composable
 fun SettingsDivider() {
-
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -478,22 +428,17 @@ fun SettingsInfoRow(
     title: String,
     value: String
 ) {
-
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 10.dp),
-
         verticalAlignment = Alignment.CenterVertically,
-
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-
         Surface(
             shape = RoundedCornerShape(10.dp),
             color = Color(0xFFE3F2FD)
         ) {
-
             Icon(
                 imageVector = icon,
                 contentDescription = title,
@@ -508,7 +453,6 @@ fun SettingsInfoRow(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-
             Text(
                 text = title,
                 fontSize = 12.sp,
@@ -528,17 +472,13 @@ fun SettingsInfoRow(
 // SETTINGS FOOTER
 @Composable
 fun SettingsFooter() {
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 12.dp),
-
         horizontalAlignment = Alignment.CenterHorizontally,
-
         verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
-
         Text(
             text = "IT APPS TASKER",
             fontSize = 12.sp,
@@ -563,7 +503,6 @@ fun SettingsFooter() {
 @Preview(showBackground = true)
 @Composable
 fun SettingsScreenCasePreview() {
-
     MaterialTheme {
         SettingsScreenCase()
     }

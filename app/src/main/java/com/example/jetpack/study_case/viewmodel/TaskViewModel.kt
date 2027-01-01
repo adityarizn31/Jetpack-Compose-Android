@@ -12,14 +12,14 @@ class TaskViewModel : ViewModel() {
 
     private val _tasks = MutableStateFlow<List<TaskItem>>(
         listOf(
-            TaskItem(1, "Perbaikan Server Database", "Restart service PostgreSQL di Server 01", "Server", TaskPriority.HIGH),
-            TaskItem(2, "Maintenance Router Wi-Fi", "Update firmware Router Lantai 3", "Network", TaskPriority.MEDIUM),
-            TaskItem(3, "Setup Laptop Mahasiswa", "Install OS & Tools laboratorium", "Hardware", TaskPriority.LOW),
-            TaskItem(4, "Backup Data Server Lab", "Backup rutin mingguan data lab komputer", "Server", TaskPriority.HIGH)
+            TaskItem(1, "Database Server Repair", "Restart PostgreSQL service on Server 01", "Server", TaskPriority.HIGH),
+            TaskItem(2, "Wi-Fi Router Maintenance", "Update Floor 3 router firmware", "Network", TaskPriority.MEDIUM),
+            TaskItem(3, "Student Laptop Setup", "Install OS & Lab software tools", "Hardware", TaskPriority.LOW),
+            TaskItem(4, "Lab Server Data Backup", "Weekly automated data backup for computer lab", "Server", TaskPriority.HIGH)
         )
     )
 
-    private val _selectedCategory = MutableStateFlow("Semua")
+    private val _selectedCategory = MutableStateFlow("All")
     val selectedCategory: StateFlow<String> = _selectedCategory.asStateFlow()
 
     private val _searchQuery = MutableStateFlow("")
@@ -28,7 +28,7 @@ class TaskViewModel : ViewModel() {
     private val _uiState = MutableStateFlow<UiState<List<TaskItem>>>(UiState.Loading)
     val uiState: StateFlow<UiState<List<TaskItem>>> = _uiState.asStateFlow()
 
-    val categories = listOf("Semua", "Server", "Network", "Hardware")
+    val categories = listOf("All", "Server", "Network", "Hardware")
 
     init {
         updateFilteredTasks()
@@ -65,7 +65,7 @@ class TaskViewModel : ViewModel() {
 
     private fun updateFilteredTasks() {
         val filtered = _tasks.value.filter { task ->
-            (_selectedCategory.value == "Semua" || task.category.equals(_selectedCategory.value, ignoreCase = true)) &&
+            (_selectedCategory.value == "All" || task.category.equals(_selectedCategory.value, ignoreCase = true)) &&
                     (_searchQuery.value.isEmpty() || task.title.contains(_searchQuery.value, ignoreCase = true) || task.description.contains(_searchQuery.value, ignoreCase = true))
         }
 

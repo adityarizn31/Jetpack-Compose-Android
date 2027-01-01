@@ -1,6 +1,5 @@
 package com.example.jetpack.study_case.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,24 +14,26 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -74,7 +75,6 @@ fun TaskHomeScreen(
     viewModel: TaskViewModel = viewModel(),
     onBackClick: () -> Unit = {}
 ) {
-
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
@@ -83,7 +83,6 @@ fun TaskHomeScreen(
 
     Scaffold(
         containerColor = ScreenBackground,
-
         topBar = {
             TopAppBar(
                 title = {
@@ -94,7 +93,6 @@ fun TaskHomeScreen(
                             fontWeight = FontWeight.Bold,
                             color = PrimaryBlue
                         )
-
                         Text(
                             text = "IT Support Tasks",
                             fontSize = 19.sp,
@@ -103,7 +101,6 @@ fun TaskHomeScreen(
                         )
                     }
                 },
-
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
@@ -112,13 +109,11 @@ fun TaskHomeScreen(
                         )
                     }
                 },
-
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.White
                 )
             )
         },
-
         floatingActionButton = {
             FloatingActionButton(
                 onClick = { showDialog = true },
@@ -128,11 +123,10 @@ fun TaskHomeScreen(
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = "Create Tasks"
+                    contentDescription = "Create Task"
                 )
             }
         }
-
     ) { innerPadding ->
 
         Column(
@@ -141,7 +135,6 @@ fun TaskHomeScreen(
                 .padding(innerPadding)
                 .padding(horizontal = 16.dp)
         ) {
-
             Spacer(modifier = Modifier.height(16.dp))
 
             // WELCOME SECTION
@@ -152,13 +145,9 @@ fun TaskHomeScreen(
             // SEARCH SECTION
             OutlinedTextField(
                 value = searchQuery,
-                onValueChange = {
-                    viewModel.onSearchQueryChanged(it)
-                },
+                onValueChange = { viewModel.onSearchQueryChanged(it) },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = {
-                    Text("Search...")
-                },
+                placeholder = { Text("Search tasks...") },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Search,
@@ -185,17 +174,15 @@ fun TaskHomeScreen(
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-
                 items(viewModel.categories) { category ->
-
                     FilterChip(
                         selected = selectedCategory == category,
-                        onClick = {
-                            viewModel.onCategorySelected(category)
-                        },
-                        label = {
-                            Text(category)
-                        }
+                        onClick = { viewModel.onCategorySelected(category) },
+                        label = { Text(category) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = PrimaryBlue,
+                            selectedLabelColor = Color.White
+                        )
                     )
                 }
             }
@@ -208,9 +195,8 @@ fun TaskHomeScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-
                 Text(
-                    text = "Daftar Tugas",
+                    text = "Task List",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary
@@ -241,60 +227,32 @@ fun TaskHomeScreen(
                     .fillMaxWidth()
                     .weight(1f)
             ) {
-
                 when (val state = uiState) {
-
-                    // LOADING STATE
-                    is UiState.Loading -> {
-
-                        LoadingContent()
-                    }
-
-                    // EMPTY STATE
-                    is UiState.Empty -> {
-
-                        EmptyContent()
-                    }
-
-                    // SUCCESS STATE
+                    is UiState.Loading -> LoadingContent()
+                    is UiState.Empty -> EmptyContent()
                     is UiState.Success -> {
-
                         if (state.data.isEmpty()) {
-
                             EmptyContent()
-
                         } else {
-
                             LazyColumn(
                                 modifier = Modifier.fillMaxSize(),
                                 verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-
                                 items(
                                     items = state.data,
                                     key = { it.id }
                                 ) { task ->
-
                                     TaskCardItem(
                                         task = task,
                                         onToggleComplete = {
-                                            viewModel.toggleTaskCompletion(
-                                                task.id
-                                            )
+                                            viewModel.toggleTaskCompletion(task.id)
                                         }
                                     )
                                 }
                             }
                         }
                     }
-
-                    // ERROR STATE
-                    is UiState.Error -> {
-
-                        ErrorContent(
-                            message = state.message
-                        )
-                    }
+                    is UiState.Error -> ErrorContent(message = state.message)
                 }
             }
 
@@ -303,21 +261,10 @@ fun TaskHomeScreen(
 
         // ADD TASK DIALOG
         if (showDialog) {
-
             AddTaskDialog(
-                onDismiss = {
-                    showDialog = false
-                },
-
+                onDismiss = { showDialog = false },
                 onTaskAdded = { title, desc, cat, prio ->
-
-                    viewModel.addTask(
-                        title,
-                        desc,
-                        cat,
-                        prio
-                    )
-
+                    viewModel.addTask(title, desc, cat, prio)
                     showDialog = false
                 }
             )
@@ -328,7 +275,6 @@ fun TaskHomeScreen(
 // WELCOME SECTION
 @Composable
 fun WelcomeSection() {
-
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
@@ -336,19 +282,16 @@ fun WelcomeSection() {
             containerColor = PrimaryBlue
         )
     ) {
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(18.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-
                 Text(
                     text = "Welcome Back!",
                     fontSize = 21.sp,
@@ -379,7 +322,6 @@ fun TaskCardItem(
     task: TaskItem,
     onToggleComplete: () -> Unit
 ) {
-
     val priorityColor = when (task.priority) {
         TaskPriority.HIGH -> Color(0xFFD32F2F)
         TaskPriority.MEDIUM -> Color(0xFFF57C00)
@@ -388,35 +330,24 @@ fun TaskCardItem(
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-
         shape = RoundedCornerShape(16.dp),
-
         colors = CardDefaults.cardColors(
-            containerColor = if (task.isCompleted) {
-                Color(0xFFF0F7F1)
-            } else {
-                Color.White
-            }
+            containerColor = if (task.isCompleted) Color(0xFFF0F7F1) else Color.White
         ),
-
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = 2.dp
-        )
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(14.dp),
-
             verticalAlignment = Alignment.CenterVertically
         ) {
-
             Checkbox(
                 checked = task.isCompleted,
-                onCheckedChange = {
-                    onToggleComplete()
-                }
+                onCheckedChange = { onToggleComplete() },
+                colors = CheckboxDefaults.colors(
+                    checkedColor = Color(0xFF2E7D32)
+                )
             )
 
             Spacer(modifier = Modifier.width(8.dp))
@@ -425,17 +356,12 @@ fun TaskCardItem(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-
                 Text(
                     text = task.title,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary,
-                    textDecoration = if (task.isCompleted) {
-                        TextDecoration.LineThrough
-                    } else {
-                        TextDecoration.None
-                    }
+                    textDecoration = if (task.isCompleted) TextDecoration.LineThrough else TextDecoration.None
                 )
 
                 Text(
@@ -448,18 +374,13 @@ fun TaskCardItem(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-
                     Surface(
                         color = Color(0xFFE3F2FD),
                         shape = RoundedCornerShape(6.dp)
                     ) {
-
                         Text(
                             text = task.category,
-                            modifier = Modifier.padding(
-                                horizontal = 8.dp,
-                                vertical = 4.dp
-                            ),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                             fontSize = 10.sp,
                             color = PrimaryBlue,
                             fontWeight = FontWeight.Medium
@@ -470,13 +391,9 @@ fun TaskCardItem(
                         color = priorityColor.copy(alpha = 0.1f),
                         shape = RoundedCornerShape(6.dp)
                     ) {
-
                         Text(
                             text = task.priority.name,
-                            modifier = Modifier.padding(
-                                horizontal = 8.dp,
-                                vertical = 4.dp
-                            ),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                             fontSize = 10.sp,
                             color = priorityColor,
                             fontWeight = FontWeight.Bold
@@ -486,7 +403,6 @@ fun TaskCardItem(
             }
 
             if (task.isCompleted) {
-
                 Icon(
                     imageVector = Icons.Default.CheckCircle,
                     contentDescription = "Completed",
@@ -500,23 +416,17 @@ fun TaskCardItem(
 // LOADING CONTENT
 @Composable
 fun LoadingContent() {
-
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-
-            CircularProgressIndicator(
-                color = PrimaryBlue
-            )
-
+            CircularProgressIndicator(color = PrimaryBlue)
             Text(
-                text = "Memuat data tugas...",
+                text = "Loading tasks...",
                 color = TextSecondary,
                 fontSize = 13.sp
             )
@@ -527,17 +437,14 @@ fun LoadingContent() {
 // EMPTY CONTENT
 @Composable
 fun EmptyContent() {
-
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-
             Icon(
                 imageVector = Icons.Default.List,
                 contentDescription = "Empty Task",
@@ -546,14 +453,14 @@ fun EmptyContent() {
             )
 
             Text(
-                text = "Belum ada tugas",
+                text = "No tasks found",
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
                 color = TextPrimary
             )
 
             Text(
-                text = "Tugas yang tersedia akan muncul di sini.",
+                text = "Available tasks will appear here.",
                 fontSize = 12.sp,
                 color = TextSecondary
             )
@@ -563,33 +470,26 @@ fun EmptyContent() {
 
 // ERROR CONTENT
 @Composable
-fun ErrorContent(
-    message: String
-) {
-
+fun ErrorContent(message: String) {
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-
             Icon(
                 imageVector = Icons.Default.Refresh,
                 contentDescription = "Error",
                 tint = Color(0xFFD32F2F),
                 modifier = Modifier.size(40.dp)
             )
-
             Text(
-                text = "Terjadi Kesalahan",
+                text = "An Error Occurred",
                 fontWeight = FontWeight.Bold,
                 color = TextPrimary
             )
-
             Text(
                 text = message,
                 color = Color(0xFFD32F2F),
@@ -600,97 +500,142 @@ fun ErrorContent(
 }
 
 // ADD TASK DIALOG
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddTaskDialog(
     onDismiss: () -> Unit,
     onTaskAdded: (String, String, String, TaskPriority) -> Unit
 ) {
-
     var title by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
-    var category by remember { mutableStateOf("Server") }
+    var selectedCategory by remember { mutableStateOf("Server") }
+    var selectedPriority by remember { mutableStateOf(TaskPriority.MEDIUM) }
+
+    val categories = listOf("Server", "Network", "Hardware")
 
     AlertDialog(
         onDismissRequest = onDismiss,
-
         shape = RoundedCornerShape(20.dp),
-
         title = {
             Text(
-                text = "Tambah Tugas Baru",
+                text = "Create New Task",
                 fontWeight = FontWeight.Bold,
                 fontSize = 19.sp
             )
         },
-
         text = {
-
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-
+                // Task Title Input
                 OutlinedTextField(
                     value = title,
-                    onValueChange = {
-                        title = it
-                    },
-                    label = {
-                        Text("Judul Tugas")
-                    },
-                    placeholder = {
-                        Text("Contoh: Monitoring Server")
-                    },
+                    onValueChange = { title = it },
+                    label = { Text("Task Title") },
+                    placeholder = { Text("e.g. Server Monitoring") },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true
                 )
 
+                // Task Description Input
                 OutlinedTextField(
                     value = description,
-                    onValueChange = {
-                        description = it
-                    },
-                    label = {
-                        Text("Deskripsi")
-                    },
-                    placeholder = {
-                        Text("Masukkan detail tugas...")
-                    },
+                    onValueChange = { description = it },
+                    label = { Text("Description") },
+                    placeholder = { Text("Enter task details...") },
                     modifier = Modifier.fillMaxWidth(),
-                    minLines = 3,
-                    maxLines = 4
+                    minLines = 2,
+                    maxLines = 3
                 )
+
+                // Task Category Selector (Server, Network, Hardware)
+                Text(
+                    text = "Task Category:",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    categories.forEach { cat ->
+                        FilterChip(
+                            selected = selectedCategory == cat,
+                            onClick = { selectedCategory = cat },
+                            label = { Text(cat, fontSize = 11.sp) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = PrimaryBlue,
+                                selectedLabelColor = Color.White
+                            )
+                        )
+                    }
+                }
+
+                // Priority Level Selector (HIGH, MEDIUM, LOW)
+                Text(
+                    text = "Priority Level:",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    TaskPriority.entries.forEach { prio ->
+                        val chipColor = when (prio) {
+                            TaskPriority.HIGH -> Color(0xFFD32F2F)
+                            TaskPriority.MEDIUM -> Color(0xFFF57C00)
+                            TaskPriority.LOW -> Color(0xFF388E3C)
+                        }
+
+                        FilterChip(
+                            selected = selectedPriority == prio,
+                            onClick = { selectedPriority = prio },
+                            label = {
+                                Text(
+                                    text = prio.name,
+                                    fontSize = 11.sp,
+                                    fontWeight = if (selectedPriority == prio) FontWeight.Bold else FontWeight.Normal,
+                                    color = if (selectedPriority == prio) Color.White else chipColor
+                                )
+                            },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = chipColor,
+                                selectedLabelColor = Color.White
+                            )
+                        )
+                    }
+                }
             }
         },
-
         confirmButton = {
-
             Button(
                 onClick = {
-
                     if (title.isNotBlank()) {
-
                         onTaskAdded(
                             title.trim(),
                             description.trim(),
-                            category,
-                            TaskPriority.MEDIUM
+                            selectedCategory,
+                            selectedPriority
                         )
                     }
                 },
-                enabled = title.isNotBlank()
+                enabled = title.isNotBlank(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = PrimaryBlue,
+                    contentColor = Color.White
+                )
             ) {
-
-                Text("Simpan Tugas")
+                Text("Save Task")
             }
         },
-
         dismissButton = {
-
-            TextButton(
-                onClick = onDismiss
-            ) {
-
-                Text("Batal")
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
             }
         }
     )

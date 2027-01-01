@@ -17,7 +17,9 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Announcement
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Rule
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Work
@@ -50,12 +52,11 @@ private val ProfileSecondary = Color(0xFF78909C)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreenCase(
-    onBackClick: () -> Unit = {}
+    onBackClick: () -> Unit = {},
+    onSettingsClick: () -> Unit = {}
 ) {
-
     Scaffold(
         containerColor = ProfileBackground,
-
         topBar = {
             TopAppBar(
                 title = {
@@ -65,38 +66,39 @@ fun ProfileScreenCase(
                         fontWeight = FontWeight.Bold
                     )
                 },
-
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Kembali"
+                            contentDescription = "Back"
                         )
                     }
                 },
-
+                actions = {
+                  IconButton(onClick = onSettingsClick) {
+                      Icon(
+                          imageVector = Icons.AutoMirrored.Filled.Announcement,
+                          contentDescription = null
+                      )
+                  }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.White,
                     titleContentColor = ProfileText
                 )
             )
         }
-
     ) { innerPadding ->
-
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-
             contentPadding = PaddingValues(
                 horizontal = 16.dp,
                 vertical = 20.dp
             ),
-
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-
             // PROFILE HEADER
             item {
                 ProfileHeader()
@@ -106,7 +108,7 @@ fun ProfileScreenCase(
             item {
                 ProfileSectionTitle(
                     title = "Personal Information",
-                    subtitle = "Informasi dasar profil pengguna"
+                    subtitle = "Basic user profile details"
                 )
             }
 
@@ -118,7 +120,7 @@ fun ProfileScreenCase(
             item {
                 ProfileSectionTitle(
                     title = "Professional Information",
-                    subtitle = "Informasi pekerjaan dan keahlian"
+                    subtitle = "Work and specialization details"
                 )
             }
 
@@ -130,7 +132,7 @@ fun ProfileScreenCase(
             item {
                 ProfileSectionTitle(
                     title = "Skills & Expertise",
-                    subtitle = "Bidang keahlian yang dikuasai"
+                    subtitle = "Areas of technical proficiency"
                 )
             }
 
@@ -149,7 +151,6 @@ fun ProfileScreenCase(
 // PROFILE HEADER
 @Composable
 fun ProfileHeader() {
-
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
@@ -157,18 +158,13 @@ fun ProfileHeader() {
             containerColor = ProfileBlue
         )
     ) {
-
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(24.dp),
-
             horizontalAlignment = Alignment.CenterHorizontally,
-
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-
-            // PROFILE AVATAR
             Box(
                 modifier = Modifier
                     .size(90.dp)
@@ -176,10 +172,8 @@ fun ProfileHeader() {
                         color = Color.White,
                         shape = CircleShape
                     ),
-
                 contentAlignment = Alignment.Center
             ) {
-
                 Text(
                     text = "AN",
                     fontSize = 30.sp,
@@ -207,7 +201,6 @@ fun ProfileHeader() {
                 color = Color.White.copy(alpha = 0.2f),
                 shape = RoundedCornerShape(20.dp)
             ) {
-
                 Text(
                     text = "IT APPLICATION SUPPORT",
                     modifier = Modifier.padding(
@@ -229,11 +222,9 @@ fun ProfileSectionTitle(
     title: String,
     subtitle: String
 ) {
-
     Column(
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-
         Text(
             text = title,
             fontSize = 17.sp,
@@ -252,7 +243,6 @@ fun ProfileSectionTitle(
 // PERSONAL INFORMATION CARD
 @Composable
 fun ProfileInformationCard() {
-
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -263,15 +253,12 @@ fun ProfileInformationCard() {
             defaultElevation = 2.dp
         )
     ) {
-
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-
             ProfileInfoRow(
                 icon = Icons.Default.Person,
                 title = "Full Name",
@@ -290,7 +277,6 @@ fun ProfileInformationCard() {
 // PROFESSIONAL INFORMATION CARD
 @Composable
 fun ProfessionalInformationCard() {
-
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -301,15 +287,12 @@ fun ProfessionalInformationCard() {
             defaultElevation = 2.dp
         )
     ) {
-
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-
             ProfileInfoRow(
                 icon = Icons.Default.Work,
                 title = "Department",
@@ -332,20 +315,15 @@ fun ProfileInfoRow(
     title: String,
     value: String
 ) {
-
     Row(
         modifier = Modifier.fillMaxWidth(),
-
         verticalAlignment = Alignment.CenterVertically,
-
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-
         Surface(
             shape = RoundedCornerShape(10.dp),
             color = Color(0xFFE3F2FD)
         ) {
-
             Icon(
                 imageVector = icon,
                 contentDescription = title,
@@ -358,10 +336,8 @@ fun ProfileInfoRow(
 
         Column(
             modifier = Modifier.weight(1f),
-
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-
             Text(
                 text = title,
                 fontSize = 12.sp,
@@ -381,9 +357,10 @@ fun ProfileInfoRow(
 // SKILLS SECTION
 @Composable
 fun SkillsSection() {
-
     val skills = listOf(
         "IT Support",
+        "Oracle Database",
+        "SMMSQL Dev",
         "Android Development",
         "Jetpack Compose",
         "Networking",
@@ -397,19 +374,15 @@ fun SkillsSection() {
             containerColor = Color.White
         )
     ) {
-
         LazyRow(
             modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-
             items(skills.size) { index ->
-
                 Surface(
                     shape = RoundedCornerShape(8.dp),
                     color = Color(0xFFE3F2FD)
                 ) {
-
                     Text(
                         text = skills[index],
                         modifier = Modifier.padding(
@@ -429,17 +402,13 @@ fun SkillsSection() {
 // PROFILE FOOTER
 @Composable
 fun ProfileFooter() {
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 12.dp),
-
         horizontalAlignment = Alignment.CenterHorizontally,
-
         verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
-
         Text(
             text = "IT APPS TASKER",
             fontSize = 12.sp,
@@ -458,7 +427,6 @@ fun ProfileFooter() {
 @Preview(showBackground = true)
 @Composable
 fun ProfileScreenCasePreview() {
-
     MaterialTheme {
         ProfileScreenCase()
     }

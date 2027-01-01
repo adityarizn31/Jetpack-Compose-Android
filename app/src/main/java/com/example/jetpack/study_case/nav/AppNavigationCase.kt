@@ -6,6 +6,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.jetpack.navigation_compose.Screen
+import com.example.jetpack.study_case.ui.AnalyticsDashboardScreen
 import com.example.jetpack.study_case.ui.HomeScreenCase
 import com.example.jetpack.study_case.ui.LoginScreenCase
 import com.example.jetpack.study_case.ui.ProfileScreenCase
@@ -44,8 +45,8 @@ fun AppNavigationCase() {
                 onProfileClick = {
                     navController.navigate(Screen.PROFILE)
                 },
-                onSettingsClick = {
-                    navController.navigate(Screen.SETTING)
+                onAnalyticsClick = {
+                    navController.navigate(Screen.ANALYTICS)
                 }
             )
         }
@@ -55,7 +56,10 @@ fun AppNavigationCase() {
             ProfileScreenCase(
                 onBackClick = {
                     navController.popBackStack()
-                }
+                },
+                onSettingsClick = {
+                    navController.navigate(Screen.SETTING)
+                },
             )
         }
 
@@ -80,6 +84,15 @@ fun AppNavigationCase() {
         // 6. Rute Study Session
         composable(Screen.STUDY_SESSION) {
             StudySessionsScreen(
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        // 7. Rute Analytics
+        composable(Screen.ANALYTICS) {
+            AnalyticsDashboardScreen (
                 onBackClick = {
                     navController.popBackStack()
                 }
